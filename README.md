@@ -173,23 +173,34 @@ Unmatched patches stay pending or skipped; nothing is rewritten blindly.
 This repository mirrors upstream [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)
 and additionally fixes the **dsh 0.2.1 `{{cwd}}` regression** (see [release-notes.md](release-notes.md)).
 
+### Desktop app (DeepSeek Harness EXE)
+
+The desktop build ships no `dsh` command — repoint the profile dependency instead:
+
+1. Open `%USERPROFILE%\.dsh\profiles\desktop\package.json` and change the dependency to
+   `"dsh-purge": "github:Zpix426/dsh-purge"`
+2. Install in that directory:
+
+   ```powershell
+   cd $env:USERPROFILE\.dsh\profiles\desktop
+   pnpm install
+   ```
+
+3. Restart DSH.
+
+### With the dsh CLI (dsh web / self-installed CLI)
+
 ```bash
 dsh plugin --profile desktop add github:Zpix426/dsh-purge
 ```
 
-If `dsh plugin` rejects the `github:` specifier, edit the dependency and install:
+### Verify
 
-```bash
-cd "$DSH_HOME/profiles/desktop"      # Windows: %USERPROFILE%\.dsh\profiles\desktop
-# change dsh-purge to "github:Zpix426/dsh-purge" in package.json
-pnpm install
+```powershell
+node -e "console.log(require(process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/dsh-purge/package.json').version)"
 ```
 
-Restart DSH afterwards. The installed version must read `1.1.72`:
-
-```bash
-node -e "console.log(require('./node_modules/dsh-purge/package.json').version)"
-```
+`1.1.72` means the fix is live.
 
 The self-update source also points at this fork, so the in-app updater cannot
 revert the fix back to upstream.

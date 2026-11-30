@@ -173,24 +173,34 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 本仓库是上游 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 的镜像分支，
 额外修了 **dsh 0.2.1 的 `{{cwd}}` 回归**（详见 [release-notes.md](release-notes.md)）。
 
+### 桌面版（DeepSeek Harness EXE）
+
+桌面版不带 `dsh` 命令，改 profile 依赖再装：
+
+1. 打开 `%USERPROFILE%\.dsh\profiles\desktop\package.json`，把依赖那行改成
+   `"dsh-purge": "github:Zpix426/dsh-purge"`
+2. 在该目录安装：
+
+   ```powershell
+   cd $env:USERPROFILE\.dsh\profiles\desktop
+   pnpm install
+   ```
+
+3. 重启 DSH。
+
+### 有 dsh CLI 的（dsh web / 自己装的 CLI）
+
 ```bash
-# 一行装
 dsh plugin --profile desktop add github:Zpix426/dsh-purge
 ```
 
-`dsh plugin` 不认 `github:` 说明符时，手改依赖再装：
+### 验证
 
-```bash
-cd "$DSH_HOME/profiles/desktop"      # Windows: %USERPROFILE%\.dsh\profiles\desktop
-# package.json 里把 dsh-purge 改成 "github:Zpix426/dsh-purge"
-pnpm install
+```powershell
+node -e "console.log(require(process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/dsh-purge/package.json').version)"
 ```
 
-装完重启 DSH。验证版本应为 `1.1.72`：
-
-```bash
-node -e "console.log(require('./node_modules/dsh-purge/package.json').version)"
-```
+输出 `1.1.72` 即生效。
 
 自更新源也已指向本 fork，插件里点「更新」不会把修复覆盖回上游原版。
 
