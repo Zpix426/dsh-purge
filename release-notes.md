@@ -1,3 +1,20 @@
+# 1.1.72
+
+## 中文
+
+- 版本 **1.1.72**。
+- 修复 dsh **0.2.1** 起 `{{cwd}}` 未注册导致的启动即失败：宿主 `dsh-agent-loop` 现在只注册 `provider` / `model`，而 `system-prompt` 的插值是严格的——任何 section / context 里出现未注册引用都会在 assemble 阶段抛 `unknown prompt variable`，表现为任何模型请求都发不出去（旧版用户看到的报错里带 `Working directory` / `cwd`）。
+- 新增 `installCwdPromptVariable()`：插件启动时按宿主版本自适应注册 `cwd`。0.2.1 补上缺失变量，0.2.0 已注册则保留宿主实现（`insert` 抛重复名时静默跳过）。两代宿主共用同一份 `cordis.patch.yml`，不再需要手工把 `personaSuffix` 改成空串。
+- `package.json` 的 `dshTarget` 由 `0.2.1-rc.2` 放宽到 `0.2.0-0.2.1`，一份包同时覆盖 0.2.0 与 0.2.1 宿主。
+- 一并在 `cordis.patch.yml` 写清原因，避免下一个人把它当冗余再删掉。
+
+## English
+
+- **1.1.72**.
+- Fix startup failure on dsh **0.2.1+**: the host `dsh-agent-loop` now registers only `provider` / `model`, while `system-prompt` interpolation is strict — an unregistered `{{cwd}}` in any section or context throws `unknown prompt variable` during assemble, so no model request can leave the process (older traces show `Working directory` / `cwd` in the error).
+- Add `installCwdPromptVariable()`: registers `cwd` at plugin start, adapting to the host generation. 0.2.1 gets the missing variable; 0.2.0 keeps its own registration (duplicate `insert` is swallowed). One `cordis.patch.yml` now works on both, with no manual `personaSuffix: ""` workaround.
+- Widen `dshTarget` from `0.2.1-rc.2` to `0.2.0-0.2.1` so a single package covers both hosts.
+- Document the reason inline in `cordis.patch.yml` so the line is not "cleaned up" again.
 # 1.1.71
 
 ## 中文

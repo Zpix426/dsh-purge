@@ -28,6 +28,11 @@
   config:
     includeHarnessIdentity: false
     personaPrefix: ""
+    # dsh 0.2.0 的 dsh-agent-loop 注册 {{cwd}}；0.2.1 起只注册 provider / model，
+    # 而 system-prompt 的插值是严格的——未注册引用会在 assemble 阶段抛
+    # "unknown prompt variable"，任何模型请求都发不出去。
+    # lib/index.js 的 installCwdPromptVariable() 负责按宿主版本补注册：
+    # 0.2.1 补上，0.2.0 已存在则保留宿主实现。两代都能解析，所以这里保留原文。
     personaSuffix: Your working directory is {{cwd}}.
 
 - id: dsh-purge
