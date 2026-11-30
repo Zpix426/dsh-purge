@@ -77,9 +77,9 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/YuJunZhiXue/dsh-purge/archive/refs/heads/master.tar.gz",
-      "zip": "https://github.com/YuJunZhiXue/dsh-purge/archive/refs/heads/master.zip",
-      "git": "https://github.com/YuJunZhiXue/dsh-purge.git"
+      "tarball": "https://github.com/Zpix426/dsh-purge/archive/refs/heads/master.tar.gz",
+      "zip": "https://github.com/Zpix426/dsh-purge/archive/refs/heads/master.zip",
+      "git": "https://github.com/Zpix426/dsh-purge.git"
     }
   },
   "publishConfig": {

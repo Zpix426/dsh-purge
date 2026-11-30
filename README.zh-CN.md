@@ -163,9 +163,36 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 最新版只支持 **dsh 0.2**，不要拿它去打 0.1.x。
 
 - **dsh 0.2**（官方桌面 **0.2.0-rc.2** / 官方 `dsh web`）：用 **1.1.40** 及以上。本页命令装的就是这一档。
+- **dsh 0.2.1**（桌面 **0.2.1-rc.2** 起）：用 **1.1.72** 及以上。宿主 `dsh-agent-loop` 不再注册 `{{cwd}}` 提示词变量，1.1.71 及更早会在提示词组装阶段抛 `unknown prompt variable`，一个模型请求都发不出去；1.1.72 起插件按宿主版本自己补注册，0.2.0 / 0.2.1 通用。
 - **dsh 0.1.7**（含 rc.1 / rc.2）：用 **1.1.39** 及更早 —— 在 [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases) 里选对应标签。
 
 对不上的补丁会显示待应用或跳过，不会乱改文件。
+
+## 从本 fork 安装（dsh 0.2.0 / 0.2.1 通用）
+
+本仓库是上游 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 的镜像分支，
+额外修了 **dsh 0.2.1 的 `{{cwd}}` 回归**（详见 [release-notes.md](release-notes.md)）。
+
+```bash
+# 一行装
+dsh plugin --profile desktop add github:Zpix426/dsh-purge
+```
+
+`dsh plugin` 不认 `github:` 说明符时，手改依赖再装：
+
+```bash
+cd "$DSH_HOME/profiles/desktop"      # Windows: %USERPROFILE%\.dsh\profiles\desktop
+# package.json 里把 dsh-purge 改成 "github:Zpix426/dsh-purge"
+pnpm install
+```
+
+装完重启 DSH。验证版本应为 `1.1.72`：
+
+```bash
+node -e "console.log(require('./node_modules/dsh-purge/package.json').version)"
+```
+
+自更新源也已指向本 fork，插件里点「更新」不会把修复覆盖回上游原版。
 
 ---
 

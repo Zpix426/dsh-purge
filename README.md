@@ -163,9 +163,36 @@ WeChat name **「老张的ai科技」**, same handle as the live-room viewer boa
 The latest plugin supports **dsh 0.2** only — do not apply it to 0.1.x.
 
 - **dsh 0.2** (official desktop **0.2.0-rc.2** / official `dsh web`): use **1.1.40** or newer. This page installs that line.
+- **dsh 0.2.1** (desktop **0.2.1-rc.2** and up): use **1.1.72** or newer. The host no longer registers the `{{cwd}}` prompt variable, so 1.1.71 and older throw `unknown prompt variable` during prompt assembly and no model request can leave the process. From 1.1.72 the plugin registers it against either host generation.
 - **dsh 0.1.7** (incl. rc.1 / rc.2): use **1.1.39** or older — pick the tag on [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases).
 
 Unmatched patches stay pending or skipped; nothing is rewritten blindly.
+
+## Install from this fork (dsh 0.2.0 / 0.2.1)
+
+This repository mirrors upstream [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)
+and additionally fixes the **dsh 0.2.1 `{{cwd}}` regression** (see [release-notes.md](release-notes.md)).
+
+```bash
+dsh plugin --profile desktop add github:Zpix426/dsh-purge
+```
+
+If `dsh plugin` rejects the `github:` specifier, edit the dependency and install:
+
+```bash
+cd "$DSH_HOME/profiles/desktop"      # Windows: %USERPROFILE%\.dsh\profiles\desktop
+# change dsh-purge to "github:Zpix426/dsh-purge" in package.json
+pnpm install
+```
+
+Restart DSH afterwards. The installed version must read `1.1.72`:
+
+```bash
+node -e "console.log(require('./node_modules/dsh-purge/package.json').version)"
+```
+
+The self-update source also points at this fork, so the in-app updater cannot
+revert the fix back to upstream.
 
 ---
 
