@@ -71,10 +71,16 @@
       name: dsh-purge/redteam
 
     # 演练台事实库（SQLite），数据在 $DSH_HOME/redteam
+    #
+    # 这里不写 root: !!js dshHomePath('redteam')。
+    # 那个写法要求宿主在 cordis patch 求值作用域里提供 dshHomePath()，
+    # 0.2.1 有，老宿主不一定有；一旦求值抛错，整个 profile 组合失败，
+    # 表现为启动崩溃（AgentLoop 构造不出来）+ 下次进恢复/重设向导。
+    # lib/redteam/store.js 的 resolveRoot() 已经按
+    #   显式 root  >  REDTEAM_HOME  >  $DSH_HOME/redteam
+    # 自己解析，留空即可，两代宿主都安全。
     - id: dsh-purge-redteam-store
       name: dsh-purge/redteam/store
-      config:
-        root: !!js dshHomePath('redteam')
 
     # 演练台 HTTP 桥 POST /redteam/api
     - id: dsh-purge-redteam-ui

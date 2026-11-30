@@ -1,3 +1,18 @@
+# 1.1.73
+
+## 中文
+
+- 版本 **1.1.73**。
+- **插件不再能拖垮宿主**：`apply()` 外层包 try/catch。此前插件内部任何异常都会让 Cordis 判定 profile 组合失败 → `AgentLoop` 构造不出来 → 宿主直接崩（"DeepSeek Harness is unavailable"），而且下次启动会被当成坏 profile 进恢复 / 重设向导。现在只记日志、本次不生效，宿主照常启动。
+- `cordis.patch.yml` 去掉 `root: !!js dshHomePath('redteam')`。该写法要求宿主在 patch 求值作用域里提供 `dshHomePath()`，老宿主不保证有；求值失败同样会整层崩掉。`lib/redteam/store.js` 的 `resolveRoot()` 已按「显式 root > `REDTEAM_HOME` > `$DSH_HOME/redteam`」自行解析，留空即等价。
+- 一并面向 dsh 0.2.0-rc.2 桌面端验证安装路径（本地 tgz + `file:` 依赖，绕开 `ERR_PNPM_GIT_FETCHER_IO`）。
+
+## English
+
+- **1.1.73**.
+- **The plugin can no longer take the host down.** `apply()` is wrapped in try/catch. Previously any internal error made Cordis treat the profile as broken: `AgentLoop` could not be constructed, the app crashed with "DeepSeek Harness is unavailable", and the next launch fell into the recovery / re-onboarding flow. Now the failure is logged, the plugin is skipped for that run, and the host still boots.
+- Drop `root: !!js dshHomePath('redteam')` from `cordis.patch.yml`. That form requires the host to expose `dshHomePath()` in the patch evaluation scope, which older hosts do not guarantee; a failed evaluation crashes the whole composition layer. `resolveRoot()` in `lib/redteam/store.js` already falls back through explicit root → `REDTEAM_HOME` → `$DSH_HOME/redteam`, so leaving it empty is equivalent.
+- Also validated the dsh 0.2.0-rc.2 desktop install path (local tgz + `file:` dependency, bypassing `ERR_PNPM_GIT_FETCHER_IO`).
 # 1.1.72
 
 ## 中文
