@@ -608,6 +608,27 @@ If nothing is found, set `DSH_BASE` / `DSH_DESKTOP_INSTALL`. No files are change
 
 ---
 
+## Seep Reverse Lab（fork 扩展：逆向工作台一键装）
+
+[`install-seep.ps1`](install-seep.ps1) 把 [Seep Reverse Lab](https://github.com/angusdevgo/Seep-Reverse-Lab)（GPL-3.0，38 个逆向 MCP 工具 + 294 篇知识库笔记 + 10 个技能）装进 DSH。本仓库只带安装器，不带上游内容。
+
+```powershell
+# 新机器：拉下本仓库后一条命令（自动 clone 上游 ~312MB、建 venv、接线 profile）
+powershell -ExecutionPolicy Bypass -File .\install-seep.ps1
+
+# 换盘符 / 同时接 desktop+web / 卸载接线
+powershell -ExecutionPolicy Bypass -File .\install-seep.ps1 -Root E:\seep -Profile all
+powershell -ExecutionPolicy Bypass -File .\install-seep.ps1 -Uninstall
+```
+
+- 需要：git、Python 3.10+、DSH 0.2.1/0.2.2（MCP 字段两版一致）。pip 默认走清华源，`-PipIndex` 可换。
+- 接线是 profile `cordis.patch.yml` 里的标记块（`# >>> seep-lab ... <<<`），重复运行只替换不叠加，改动前自动备份 `.bak-seep`。
+- 装完**重启 DSH**：工具面板出现 `mcp__seep__*`，技能列表多出 softseep/apkseep/webseep/exe-reverse 等。
+- 知识库更新：`git -C D:\seep pull --ff-only`，笔记/技能变更不用重启；MCP 服务端变更才要重启。
+- 与 dsh-purge 提示词层互补：purge 管人设/纪律，Seep 管工具与知识库检索（`seep_kb_search` 先查笔记再动手）。
+
+---
+
 ## Releases
 
 What changed, and the zip, are on [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases). To publish, bump the version in `package.json`, write Chinese and English notes in `release-notes.md`, and push `master`. Pushing the same version again does not publish another package.
